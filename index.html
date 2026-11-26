@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دلال | سوقك الإلكتروني</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f5ef;
+      color: #24352d;
+    }
+
+    header {
+      background: #174c3b;
+      color: white;
+      padding: 22px 16px;
+    }
+
+    .top {
+      max-width: 1000px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .location {
+      font-size: 13px;
+      color: #e1e9e3;
+    }
+
+    .hero {
+      max-width: 1000px;
+      margin: 35px auto;
+      padding: 0 16px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 27px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #68756e;
+      margin-bottom: 22px;
+    }
+
+    .search {
+      display: flex;
+      max-width: 600px;
+      margin: auto;
+      gap: 8px;
+    }
+
+    .search input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid #d5ddd6;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 13px 18px;
+      background: #174c3b;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 0 16px 40px;
+    }
+
+    .section-title {
+      font-size: 21px;
+      margin: 30px 0 18px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .category {
+      background: white;
+      padding: 17px 5px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #e8e8df;
+      font-size: 14px;
+    }
+
+    .category span {
+      display: block;
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    .empty {
+      background: white;
+      border-radius: 12px;
+      padding: 35px 15px;
+      text-align: center;
+      color: #68756e;
+      border: 1px solid #e8e8df;
+    }
+
+    .add {
+      display: block;
+      margin: 25px auto;
+      padding: 15px 25px;
+    }
+
+    footer {
+      background: #174c3b;
+      color: white;
+      text-align: center;
+      padding: 22px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 500px) {
+      .categories {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="top">
+      <div class="logo">دلال</div>
+      <div class="location">الناصرية، العراق</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>مرحباً بك في دلال!</h1>
+    <p>مكانك لبيع وشراء الأشياء بسهولة.</p>
+
+    <div class="search">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="ابحث عن شيء تريده..."
+      >
+      <button onclick="searchProducts()">بحث</button>
+    </div>
+  </section>
+
+  <main>
+
+    <h2 class="section-title">تسوّق حسب القسم</h2>
+
+    <div class="categories">
+      <div class="category"><span>📱</span>الإلكترونيات</div>
+      <div class="category"><span>👕</span>الملابس</div>
+      <div class="category"><span>🏠</span>المنزل</div>
+      <div class="category"><span>🚗</span>السيارات</div>
+      <div class="category"><span>📚</span>الكتب</div>
+      <div class="category"><span>🎮</span>الألعاب</div>
+      <div class="category"><span>⌚</span>الإكسسوارات</div>
+      <div class="category"><span>🪑</span>الأثاث</div>
+      <div class="category"><span>⚽</span>الرياضة</div>
+      <div class="category"><span>📦</span>أخرى</div>
+    </div>
+
+    <h2 class="section-title">أحدث المنتجات</h2>
+
+    <div class="empty" id="products">
+      لا توجد منتجات حالياً.
+      <br><br>
+      كن أول من يضيف منتجاً إلى دلال!
+    </div>
+
+    <button class="add" onclick="alert('ميزة إضافة المنتجات سنبنيها في الخطوات القادمة!')">
+      + أضف منتجك
+    </button>
+
+  </main>
+
+  <footer>
+    دلال DALAL © 2026
+    <br><br>
+    بيع، اشتري، وخلّيها أسهل.
+  </footer>
+
+  <script>
+    function searchProducts() {
+      const value = document
+        .getElementById("searchInput")
+        .value.trim();
+
+      if (value === "") {
+        alert("اكتب اسم المنتج الذي تبحث عنه.");
+      } else {
+        alert("سنضيف نظام البحث الحقيقي في مرحلة لاحقة.");
+      }
+    }
+  </script>
+
+</body>
+  </html>
+  
